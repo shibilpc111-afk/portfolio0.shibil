@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>shibil pc - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+   
+
+    body {
+      background-color: #111;
+      color: #eee;
+      line-height: 1.6;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      background: #000;
+      color: #fff;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+
+    header h1 {
+      color: #ff6a00;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff6a00;
+    }
+
+    section {
+      padding: 100px 80px;
+      min-height: 100vh;
+    }
+
+    /* Home Section */
+    #home {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    #home h2 {
+      color: #ff6a00;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    #home h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    #home p {
+      max-width: 600px;
+      color: #bbb;
+      font-size: 1rem;
+      margin-bottom: 25px;
+    }
+.profile-photo {
+  width: 30vw;
+  max-width: 150px;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff6a00;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background-color: #ff6a00;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #e65c00;
+    }
+
+    /* About Section */
+    #about {
+      background: #181818;
+    }
+
+    #about h2 {
+      color: #ff6a00;
+      margin-bottom: 20px;
+    }
+
+    #about p {
+      max-width: 700px;
+      color: #ccc;
+      font-size: 1rem;
+    }
+
+    /* Skills Section */
+    #skills {
+      background: #141414;
+    }
+
+    #skills h2 {
+      color: #ff6a00;
+      margin-bottom: 20px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .skill-item {
+      background: #222;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      flex: 1 1 200px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Certificates Section */
+    #certificates {
+      background: #181818;
+    }
+
+    #certificates h2 {
+      color: #ff6a00;
+      margin-bottom: 25px;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .cert-card {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .cert-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Contact Section */
+    #contact {
+      background: #141414;
+    }
+
+    #contact h2 {
+      color: #ff6a00;
+      margin-bottom: 15px;
+    }
+
+    .contact-info {
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-info p {
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* Scroll Animation */
+    .fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+
+    .fade.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+      section {
+        padding: 80px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>PORTFOLIO</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="fade">
+  <img src="myphoto.jpeg"alt="shibil pc" class="profile-photo">
+  <h2>Welcome To My Portfolio</h2>
+  <h1>I'm <span style="color:#ff6a00;">shibil pc</span></h1>
+  <p>A passionate BCA student specialized in AWS Cloud, Artificial Intelligence, and Data Analytics.  
+     I love creating elegant, functional, and responsive websites.</p>
+  <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+</section>
+
+  <section id="about" class="fade">
+    <h2>About Me</h2>
+    <p>I am currently pursuing my Bachelor of Computer Applications at Srinivas University.  
+    I’m passionate about technology and web development, with a strong interest in cloud platforms, AI, and front-end design.  
+    My goal is to create efficient, user-friendly, and creative digital solutions that combine logic with design.</p>
+  </section>
+
+  <section id="skills" class="fade">
+    <h2>My Skills</h2>
+    <div class="skill-list">
+      <div class="skill-item">HTML5</div>
+      <div class="skill-item">CSS3</div>
+      <div class="skill-item">JavaScript</div>
+      <div class="skill-item">PHP (Basic)</div>
+      <div class="skill-item">MySQL</div>
+      <div class="skill-item">AWS Cloud Fundamentals</div>
+      <div class="skill-item">Artificial Intelligence Basics</div>
+      <div class="skill-item">Team Collaboration</div>
+    </div>
+  </section>
+
+  <section id="certificates" class="fade">
+    <h2>Certificates</h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <img src="certificate1.jpeg" alt="Certificate 1">
+        <p>C Programming Certification</p>
+      </div>
+      <div class="cert-card">
+        <img src="certificate2.jpeg" alt="Certificate 2">
+        <p>C++ Programming Course</p>
+      </div>
+      <div class="cert-card">
+        <img src="certificate3.jpeg" alt="Certificate 3">
+        <p>JavaScript Algorithms & Data Structures</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="fade">
+    <h2>Contact Me</h2>
+    <div class="contact-info">
+      <p>Email: <a href="mailto:shibilpc111@gmail.com" style="color:#ff6a00;">shibilpc111@gmail.com</a></p>
+      <p>Phone: +91 8848803837</p>
+      <p>Location: Mangalore, Karnataka</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 shibil pc. srinivas university.</p>
+  </footer>
+
+  <script>
+    // Scroll Animation
+    const fades = document.querySelectorAll('.fade');
+    window.addEventListener('scroll', () => {
+      fades.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+          el.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
